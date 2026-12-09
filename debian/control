@@ -3,7 +3,7 @@ Section: devel
 Maintainer: Barak A. Pearlmutter <bap@debian.org>
 Standards-Version: 4.7.4
 Homepage: https://people.eecs.berkeley.edu/~bh/logo.html
-Build-Depends: debhelper-compat (= 13),
+Build-Depends: debhelper-compat (= 14),
 	autoconf-archive,
 	libncurses-dev, libx11-dev, libsm-dev, libice-dev, libwxgtk3.2-dev,
 	texlive-latex-base, texinfo, ghostscript
@@ -12,7 +12,6 @@ Vcs-Browser: https://salsa.debian.org/debian/ucblogo
 
 Package: ucblogo
 Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: dialect of lisp using turtle graphics famous for teaching kids
  This is the UC Berkeley implementation of logo written primarily by
  Daniel Van Blerkom, Brian Harvey, Michael Katz, and Douglas Orleans.  This
