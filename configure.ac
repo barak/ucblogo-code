@@ -56,7 +56,11 @@ AM_COND_IF([WX],
   CFLAGS="$WX_CFLAGS_ONLY $CFLAGS"
   LIBS="$WX_LIBS $LIBS"])
   ], [
-  AC_MSG_NOTICE([No WX_CONFIG_CHECK available])
+  AC_MSG_ERROR([aclocal did not find wxwin.m4, so wxWidgets cannot be detected.
+If wxWidgets is already installed, wxwin.m4 is outside aclocal's search path.
+Re-run autoreconf with ACLOCAL_PATH set to the directory holding wxwin.m4.
+
+Or configure with --disable-wx to build without graphics.])
   AM_CONDITIONAL([WX], [test 1 = 0])
 ])],
  AM_CONDITIONAL([WX], [test 1 = 0]))
@@ -78,6 +82,24 @@ AC_ARG_ENABLE([docs],
        [enable_docs=yes])
 AC_MSG_RESULT([$enable_docs])
 AM_CONDITIONAL([DOCS], [test x${enable_docs} = xyes])
+
+dnl The manual is built by makeinfo (info and html) and by texi2dvi,
+dnl which drives pdftex for the PDF.  Check for all three: texi2dvi and
+dnl makeinfo come from GNU Texinfo, pdftex from a TeX distribution, and
+dnl they are packaged separately on most systems.
+AS_IF([test x${enable_docs} = xyes],
+ [docs_missing=
+  AC_CHECK_PROG([HAVE_MAKEINFO], [makeinfo], [yes], [no])
+  AS_IF([test x$HAVE_MAKEINFO = xno], [docs_missing="$docs_missing makeinfo"])
+  AC_CHECK_PROG([HAVE_TEXI2DVI], [texi2dvi], [yes], [no])
+  AS_IF([test x$HAVE_TEXI2DVI = xno], [docs_missing="$docs_missing texi2dvi"])
+  AC_CHECK_PROGS([DOCS_PDFTEX], [pdfetex pdftex], [no])
+  AS_IF([test x$DOCS_PDFTEX = xno], [docs_missing="$docs_missing pdftex"])
+  AS_IF([test -n "$docs_missing"],
+   [AC_MSG_ERROR([missing tools required to build the manual:$docs_missing
+makeinfo and texi2dvi come from GNU Texinfo; pdftex comes from a TeX
+distribution such as TeX Live or MacTeX.
+Install them, or pass --disable-docs to skip documentation.])])])
 
 dnl Enable Compiler Warnings
 AX_CFLAGS_WARN_ALL
