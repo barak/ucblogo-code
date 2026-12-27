@@ -11,6 +11,7 @@ ucblogo (6.2.5+git20261218-1) UNRELEASED; urgency=medium
     libice-dev
   * autopkgtest: run upstream unit tests
   * update debian/copyright
+  * man page: drop remark about 64K machines, fix pointer to manual
 
  -- Barak A. Pearlmutter <bap@debian.org>  Sat, 14 Feb 2026 15:18:50 +0000
 
