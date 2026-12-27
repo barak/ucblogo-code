@@ -1,4 +1,4 @@
-ucblogo (6.2.5+git20261218-1) UNRELEASED; urgency=medium
+ucblogo (6.2.5+git20261218-1) unstable; urgency=medium
 
   * new upstream snapshot
   * rules-requires-root now defaults to no
@@ -13,7 +13,7 @@ ucblogo (6.2.5+git20261218-1) UNRELEASED; urgency=medium
   * update debian/copyright
   * man page: drop remark about 64K machines, fix pointer to manual
 
- -- Barak A. Pearlmutter <bap@debian.org>  Sat, 14 Feb 2026 15:18:50 +0000
+ -- Barak A. Pearlmutter <bap@debian.org>  Sun, 27 Dec 2026 14:18:13 +0000
 
 ucblogo (6.2.5-1) unstable; urgency=medium
 
