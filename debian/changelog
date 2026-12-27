@@ -10,6 +10,7 @@ ucblogo (6.2.5+git20261218-1) UNRELEASED; urgency=medium
   * drop unused build dependencies: libncurses-dev, libx11-dev, libsm-dev,
     libice-dev
   * autopkgtest: run upstream unit tests
+  * update debian/copyright
 
  -- Barak A. Pearlmutter <bap@debian.org>  Sat, 14 Feb 2026 15:18:50 +0000
 
