@@ -1,6 +1,6 @@
-ucblogo (6.2.5-2) UNRELEASED; urgency=medium
+ucblogo (6.2.5+git20261218-1) UNRELEASED; urgency=medium
 
-  * track upstream changes
+  * new upstream snapshot
   * rules-requires-root now defaults to no
   * bump policy
   * update scripts
