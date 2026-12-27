@@ -1,0 +1,25 @@
+Description: hide push and pop macros from C++
+ The wxWidgets 3.4 headers include <stack>, and the push() and pop()
+ macros in logo.h break the std::stack methods of the same names. No C++
+ source file here uses these macros.
+ .
+ The pull request sent upstream instead renames them to logo_push and
+ logo_pop.
+Origin: vendor
+Bug-Debian: https://bugs.debian.org/1159282
+Forwarded: https://github.com/jrincayc/ucblogo-code/pull/313
+Last-Update: 2026-12-28
+
+--- a/logo.h
++++ b/logo.h
+@@ -467,8 +467,10 @@
+ #define clearflag__object(c,f) ((obflags__object(c))->n_int &= ~(f))
+ #define is_macro(c) (flag__caseobj(c, PROC_MACRO))
+ 
++#ifndef __cplusplus		/* would clobber std::stack push() and pop() */
+ #define push(obj, stack)    stack = cons(obj, stack)
+ #define pop(stack)	    stack = cdr(stack)
++#endif
+ 
+ /* evaluator labels, needed by macros in other files */
+ /* (Put the commonly used ones first.) */
