@@ -1,0 +1,22 @@
+Description: set the default pen color in epspict output
+ Drawing records leave out the pen color when it is the default, 7.
+ Redrawing the screen allows for this by first setting color 7, but
+ epspict did not, so such drawings came out in PostScript's default
+ black, on a black background.
+Origin: vendor
+Bug-Debian: https://bugs.debian.org/282254
+Forwarded: https://github.com/jrincayc/ucblogo-code/pull/314
+Last-Update: 2026-12-28
+
+--- a/graphics.c
++++ b/graphics.c
+@@ -2210,6 +2210,9 @@
+ 		    screen_left, screen_top, screen_right, screen_top,
+ 		    screen_right, screen_bottom, screen_left, screen_bottom);
+ 	fprintf(fp, " closepath fill grestore\n");
++	/* The record omits an initial pen color of 7, see cs_helper(). */
++	rgbprint(fp, 7);
++	fprintf(fp, " setrgbcolor\n");
+ 
+ 	fprintf(fp, "%d %d moveto\n", screen_x_center, screen_y_center);
+ 

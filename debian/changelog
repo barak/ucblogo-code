@@ -6,6 +6,7 @@ ucblogo (6.2.5+git20261218-1) UNRELEASED; urgency=medium
   * update scripts
   * build with wxwidgets 3.4 (closes: #1159282)
     - patch: hide push and pop macros from C++, they break std::stack
+  * patch: set the default pen color in epspict output (closes: #282254)
 
  -- Barak A. Pearlmutter <bap@debian.org>  Sat, 14 Feb 2026 15:18:50 +0000
 
